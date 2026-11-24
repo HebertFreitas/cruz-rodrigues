@@ -18,7 +18,10 @@ export default function Hero({ smoothScrollRef }) {
 <p className="hero-eyebrow">Advocacia com estratégia e compromisso</p>
 <h1 ref={titleRef} className="hero-title" id="hero-title">Seu direito merece<br /><span>uma defesa à altura.</span></h1>
 <div ref={scrollTitleRef} className="hero-title hero-title-scroll" aria-hidden="true">Seu direito merece<br /><span>uma defesa à altura.</span></div>
-<div className="hero-bottom"><p>Cruz e Rodrigues <b>•</b> Advocacia Especializada</p></div>
+<div className="hero-bottom">
+  <a className="button hero-contact-cta" href="#formulario-contato">Ir para o formulário de contato</a>
+  <p>Cruz e Rodrigues <b>•</b> Advocacia Especializada</p>
+</div>
 
 </section>
   );

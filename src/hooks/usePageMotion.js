@@ -70,8 +70,13 @@ export default function usePageMotion() {
       const target = document.getElementById(link.hash.slice(1));
       if (!target) return;
       event.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: target.classList.contains('practice-card') ? -80 : 0 });
-      else target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      if (lenis) {
+        lenis.scrollTo(target, {
+          offset: target.classList.contains('practice-card') ? -80 : 0,
+          immediate: lenis.isStopped,
+          force: true,
+        });
+      } else target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
       history.replaceState(null, '', link.hash);
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });

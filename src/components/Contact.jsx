@@ -42,7 +42,7 @@ export default function Contact({ onOpenContact }) {
           </address>
           <button className="button" type="button" onClick={onOpenContact}>Falar com um advogado <span aria-hidden="true">↗</span></button>
         </div>
-        <form className="contact-form" onSubmit={handleSubmit} aria-labelledby="contact-form-title">
+        <form className="contact-form" id="formulario-contato" onSubmit={handleSubmit} aria-labelledby="contact-form-title">
           <p className="eyebrow">Vamos conversar</p>
           <h3 id="contact-form-title">Como podemos ajudar?</h3>
           <p>Preencha os dados para iniciar seu atendimento.</p>

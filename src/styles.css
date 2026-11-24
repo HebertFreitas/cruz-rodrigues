@@ -257,6 +257,9 @@ em, .hero-title span { background: var(--accent-gradient); -webkit-background-cl
 .text-link { color: var(--text); border-top-color: rgba(201,166,107,.25); }
 .button { border-color: var(--accent); }
 .button:hover { background: var(--accent-gradient); color: var(--navy); }
+.hero-bottom .hero-contact-cta { justify-content: center; min-height: 50px; margin-bottom: 18px; padding-inline: 26px; border-radius: 999px; background: var(--accent-gradient); color: var(--background); font-size: .875rem; font-weight: 700; letter-spacing: .01em; text-transform: none; box-shadow: 0 8px 25px #0008; }
+.hero-bottom .hero-contact-cta:hover { background: var(--accent-light); }
+@media (max-width: 700px) { .hero-bottom .hero-contact-cta { display: none; } }
 .section-label { color: var(--muted); }
 .mobile-cta { background: var(--accent-gradient); color: #0b1322; }
 ::selection { background: var(--accent); color: var(--navy); }
