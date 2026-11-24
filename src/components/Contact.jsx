@@ -50,7 +50,7 @@ export default function Contact({ onOpenContact }) {
             <label htmlFor="contact-name">Seu nome<input id="contact-name" name="name" autoComplete="name" placeholder="Como podemos chamar você?" required maxLength={120} /></label>
             <label htmlFor="contact-phone">WhatsApp com DDD<input id="contact-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="(31) 99999-9999" required minLength={10} maxLength={25} /></label>
             <label htmlFor="contact-area">Área de interesse<select id="contact-area" name="area" required defaultValue=""><option value="" disabled>Selecione uma área</option>{practiceAreas.map(area => <option key={area.id} value={area.id}>{area.title}</option>)}</select></label>
-            <label htmlFor="contact-message">Sua mensagem<textarea id="contact-message" name="message" rows={4} placeholder="Conte brevemente como podemos ajudar." required maxLength={2000} /></label>
+            <label htmlFor="contact-message">Qual é o seu problema?<textarea id="contact-message" name="message" rows={4} placeholder="Conte brevemente como podemos ajudar." required maxLength={2000} /></label>
           </div>
           {formError && <p className="form-error" role="alert">{formError}</p>}
           <button className="button contact-form-submit" type="submit">Continuar no WhatsApp <span aria-hidden="true">↗</span></button>
