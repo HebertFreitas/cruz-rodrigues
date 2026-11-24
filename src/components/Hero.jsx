@@ -15,7 +15,7 @@ export default function Hero({ smoothScrollRef }) {
 <div className="hero-shade" aria-hidden="true" />
 <div className="signature" aria-hidden="true">Cruz e<br />Rodrigues</div>
 <Brand className="hero-brand" />
-<a className="button hero-contact-cta" href="#formulario-contato">Fale com um advogado</a>
+<a className="button hero-contact-cta" href="#formulario-contato">Fale com um advogado <span aria-hidden="true">↗</span></a>
 <p className="hero-eyebrow">Advocacia com estratégia e compromisso</p>
 <h1 ref={titleRef} className="hero-title" id="hero-title">Seu direito merece<br /><span>uma defesa à altura.</span></h1>
 <div ref={scrollTitleRef} className="hero-title hero-title-scroll" aria-hidden="true">Seu direito merece<br /><span>uma defesa à altura.</span></div>
