@@ -1,6 +1,6 @@
-export default function PracticeCard({ area, index, total }) {
+export default function PracticeCard({ area, index, total, order = index + 1 }) {
   return (
-    <article className="practice-card" id={area.id} role="listitem" style={{ '--order': index + 1 }}>
+    <article className="practice-card" id={area.id} role="listitem" style={{ '--order': order }}>
       <div className="card-surface">
         <div className="card-image">
           <img src={area.image} alt={area.imageAlt} loading="lazy" />

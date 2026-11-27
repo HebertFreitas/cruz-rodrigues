@@ -5,6 +5,7 @@ const lawyers = [
   {
     id: 'marlon-henrique',
     name: 'Marlon Henrique',
+    image: '/assets/marlon-henrique.jpg',
     area: practiceAreas.find(area => area.id === 'criminal'),
     position: 'left',
     introduction: 'Uma defesa começa com escuta, análise e atenção a cada detalhe.',
@@ -14,6 +15,7 @@ const lawyers = [
   {
     id: 'marlon-cruz',
     name: 'Marlon Cruz',
+    image: '/assets/marlon-cruz.jpg',
     area: practiceAreas.find(area => area.id === 'civil'),
     position: 'right',
     introduction: 'Clareza para decidir. Cuidado para proteger os seus interesses.',
@@ -36,7 +38,7 @@ export default function About() {
         {lawyers.map(lawyer => (
           <article className="lawyer-profile" key={lawyer.id} aria-labelledby={`${lawyer.id}-title`}>
             <div className={`lawyer-portrait lawyer-portrait--${lawyer.position}`} data-team-reveal>
-              <img src="/assets/equipe-cutout.png" alt={`${lawyer.name}, de terno e braços cruzados`} loading="lazy" decoding="async" />
+              <img src={lawyer.image} alt={`${lawyer.name}, retrato profissional`} loading="lazy" decoding="async" />
             </div>
             <div className="lawyer-content" data-team-reveal>
               <p className="eyebrow">{lawyer.area.title}</p>

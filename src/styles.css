@@ -86,6 +86,42 @@ em { font-style: normal; color: var(--accent); }
 .text-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 1px solid #eef0f420; font-size: .59rem; color: var(--muted); }
 .text-link span { color: var(--accent); font-size: 16px; }
 .text-link:hover { color: var(--text); }
+.reel-surface { display: flex; align-items: stretch; height: var(--reel-height,auto); }
+.reel-video-frame { position: relative; flex: none; height: 100%; aspect-ratio: 9/16; overflow: hidden; background: var(--navy); }
+.reel-video-frame video { cursor: pointer; }
+.reel-track { display: flex; width: 100%; height: 100%; transition: transform .6s var(--ease); }
+.reel-track video { flex: 0 0 100%; }
+.reel-nav { position: absolute; top: 50%; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid #eef0f440; border-radius: 50%; background: #070c16a6; color: var(--text); backdrop-filter: blur(6px); cursor: pointer; transform: translateY(-50%); transition: border-color .2s ease,color .2s ease; }
+.reel-nav[hidden] { display: none; }
+.reel-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.reel-nav:hover { border-color: var(--accent); color: var(--accent); }
+.reel-nav:focus-visible, .reel-dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.reel-nav-prev { left: 12px; }
+.reel-nav-next { right: 12px; }
+.reel-nav-next.is-hinting { border-color: var(--accent); color: var(--accent); animation: reel-hint 1.6s ease-in-out infinite; }
+@keyframes reel-hint { 0%,100% { transform: translate(0,-50%); } 50% { transform: translate(6px,-50%); } }
+.reel-dots { position: absolute; bottom: 16px; left: 50%; display: flex; gap: 8px; transform: translateX(-50%); }
+.reel-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: #eef0f466; cursor: pointer; transition: width .3s ease,background .3s ease; }
+.reel-dots button.is-active { width: 24px; background: var(--accent); }
+.reel-counter { margin-bottom: 14px; color: var(--accent); font-size: .55rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.reel-body > * { animation: reel-text-in .5s var(--ease) both; }
+@keyframes reel-text-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .reel-track { transition: none; } .reel-nav-next.is-hinting, .reel-body > * { animation: none; } }
+.reel-play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 78px; height: 78px; padding: 0; border: 1px solid var(--accent); border-radius: 50%; background: #070c16a6; color: var(--accent); backdrop-filter: blur(6px); cursor: pointer; transform: translate(-50%,-50%); transition: opacity .3s ease,background .25s ease,color .25s ease,transform .25s ease; }
+.reel-play svg { display: block; width: 30px; height: 30px; fill: currentColor; }
+.reel-play:hover { background: var(--accent); color: var(--navy); transform: translate(-50%,-50%) scale(1.06); }
+.reel-play:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.reel-play.is-playing { opacity: 0; }
+.reel-video-frame:hover .reel-play.is-playing, .reel-play.is-playing:focus-visible { opacity: 1; }
+@media (hover: none) { .reel-play.is-playing { opacity: .55; top: auto; bottom: 14px; left: 14px; width: 48px; height: 48px; transform: none; } .reel-play.is-playing svg { width: 20px; height: 20px; } }
+.reel-video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reel-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 30px clamp(24px,5vw,60px); }
+.reel-body h2 { font-size: clamp(1.7rem,2.3vw,2.4rem); line-height: 1.12; letter-spacing: -.03em; }
+.reel-intro { margin-top: 18px; color: var(--muted); font-size: .76rem; line-height: 1.65; }
+.reel-points { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.reel-points li { position: relative; padding-left: 22px; font-size: .74rem; line-height: 1.55; color: rgba(238,240,244,.88); }
+.reel-points li::before { content: ''; position: absolute; top: .5em; left: 0; width: 10px; height: 13px; background: var(--accent); clip-path: polygon(35% 0,100% 0,65% 100%,0 100%); transform: scale(.7); transform-origin: left top; }
+.reel-closing { margin-top: 18px; padding-left: 14px; border-left: 2px solid var(--accent); color: var(--text); font-size: .76rem; line-height: 1.6; }
 
 .eyebrow { display: flex; align-items: center; gap: 11px; margin-bottom: 18px; color: var(--accent); font-size: .65rem; font-weight: 500; line-height: 1.2; letter-spacing: .27em; text-transform: uppercase; }
 .eyebrow::before { content: ''; flex: none; width: 28px; height: 1px; background: var(--accent); }
@@ -178,6 +214,24 @@ dialog > p:not(.eyebrow) { margin: 22px 0; color: var(--muted); font-size: .75re
   .card-surface { border-radius: 12px; }
   .card-number { top: 14px; left: 14px; padding: 6px 9px; font-size: .48rem; }
   .card-body { flex-direction: column; gap: 14px; padding: 18px; }
+  .reel-surface { position: relative; }
+  /* No celular o card do vídeo não fica preso no topo: ele rola normalmente para o texto ser lido inteiro. */
+  /* No celular o card do vídeo é mais alto que a tela: rola até o fim e só então fica preso pela base,
+     cobrindo o card anterior enquanto o próximo sobe por cima. */
+  .practice-card.reel-card { top: var(--reel-sticky-top, 60px); }
+  .reel-surface { flex-direction: column; height: auto; }
+  .reel-video-frame { width: 100%; height: auto; aspect-ratio: 4/5; max-height: 72svh; }
+  .reel-video-frame video { object-position: center 30%; }
+  .reel-play, .reel-play.is-playing { top: auto; right: 14px; bottom: 14px; left: auto; width: 54px; height: 54px; transform: none; }
+  .reel-play:hover { transform: scale(1.06); }
+  .reel-play svg { width: 22px; height: 22px; }
+  .reel-play.is-playing { opacity: .75; }
+  .reel-nav { width: 36px; height: 36px; }
+  .reel-nav-prev { left: 10px; }
+  .reel-nav-next { right: 10px; }
+  .reel-dots { bottom: 34px; left: 18px; transform: none; }
+  .reel-body { padding: 22px 18px 26px; }
+  .reel-body h2 { font-size: 1.7rem; }
   .card-body h2 { font-size: 2rem; }
   .card-body h2 span { font-size: 16px; }
   .card-details { max-width: 100%; }
@@ -304,11 +358,11 @@ em, .hero-title span { background: var(--accent-gradient); -webkit-background-cl
   .contact::before { background: linear-gradient(180deg,var(--background) 0%,var(--background) calc(100% - 110vw),rgba(7,12,22,.55) calc(100% - 78vw),rgba(7,12,22,.12) calc(100% - 40vw),rgba(7,12,22,.35) 92%,var(--background) 100%); }
   address { grid-template-columns: 1fr 1fr; gap: 0 18px; }
   .contact .button { background: rgba(7,12,22,.6); backdrop-filter: blur(6px); }
-  body.contact-in-view .mobile-cta { opacity: 0; pointer-events: none; transform: translateY(20px); }
+  body.contact-in-view .mobile-cta, body.practice-in-view .mobile-cta { opacity: 0; pointer-events: none; transform: translateY(20px); }
   .mobile-cta { transition: opacity .3s ease,transform .3s ease; }
 }
 
-/* Individual lawyer profiles, using separate windows into the existing team portrait. */
+/* Individual lawyer profiles with dedicated portraits. */
 .team-section { padding: 100px max(24px,6vw) 110px; background: var(--background); }
 .team-heading { max-width: 850px; margin: 0 auto 80px; text-align: center; }
 .team-heading .eyebrow { justify-content: center; }
@@ -320,8 +374,7 @@ em, .hero-title span { background: var(--accent-gradient); -webkit-background-cl
 .lawyer-profile:nth-child(even) .lawyer-portrait { grid-column: 2; grid-row: 1; }
 .lawyer-profile:nth-child(even) .lawyer-content { grid-column: 1; grid-row: 1; }
 .lawyer-portrait { position: relative; width: 100%; max-width: 500px; aspect-ratio: 1; overflow: hidden; border: 2px solid var(--accent); border-radius: 50%; background: var(--navy); box-shadow: 0 15px 65px rgba(201,166,107,.08); }
-.lawyer-portrait img { position: absolute; top: 0; left: 0; display: block; width: 200%; max-width: none; height: 100%; object-fit: cover; object-position: center top; }
-.lawyer-portrait--right img { left: -100%; }
+.lawyer-portrait img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .lawyer-content h3 { margin: 0 0 20px; color: var(--accent-light); font-family: 'Cormorant Garamond',Georgia,serif; font-size: clamp(2.5rem,3.8vw,4rem); font-weight: 500; line-height: 1; letter-spacing: -.025em; }
 .lawyer-content .eyebrow { margin-bottom: 14px; }
 .lawyer-introduction { max-width: 460px; color: var(--text); font-size: .95rem; line-height: 1.7; }
@@ -499,4 +552,19 @@ em, .hero-title span { background: var(--accent-gradient); -webkit-background-cl
   .contact .map-actions .button { flex: 1; width: auto; gap: 10px; padding-inline: 16px; font-size: .58rem; letter-spacing: .08em; }
   .office-map { height: 340px; }
   .map-caption { font-size: .7rem; }
+}
+
+/* Celular: topo mais limpo — só o símbolo da marca à esquerda e apenas "Advocacia Especializada" abaixo da foto. */
+@media (max-width: 700px) {
+  .hero-brand { justify-self: start; }
+  .hero-brand .brand-wordmark { display: none; }
+  .hero-bottom-name { display: none; }
+}
+
+/* Telas baixas (notebooks com zoom do sistema): o card preso no topo precisa caber inteiro na altura visível. */
+@media (min-width: 701px) {
+  .card-image { width: 100%; max-height: calc(100svh - 370px); min-height: 180px; }
+  .reel-surface { height: max(var(--reel-height,0px), min(560px, 100svh - 124px)); }
+  .hero { min-height: 520px; }
+  .lawyer-portrait { max-width: min(500px, 100svh - 120px); justify-self: center; }
 }

@@ -15,8 +15,21 @@ export default function usePageMotion() {
       cardFrame = 0;
       const viewport = window.innerHeight;
       const stickyTop = window.innerWidth <= 767 ? 60 : window.innerWidth <= 991 ? 80 : 100;
-      cards.forEach(card => {
+      cards.forEach((card, index) => {
         const surface = card.querySelector('.card-surface');
+        // No celular os cards têm alturas diferentes: o card coberto some enquanto o próximo sobe,
+        // para não aparecer pelas bordas do card de cima.
+        const next = cards[index + 1];
+        if (window.innerWidth <= 767 && next && !reducedMotion.matches) {
+          const nextTop = next.getBoundingClientRect().top;
+          const top = Math.max(stickyTop, card.getBoundingClientRect().top);
+          const covered = Math.min(1, Math.max(0, (viewport * 0.85 - nextTop) / (viewport * 0.85 - top)));
+          card.style.opacity = String(1 - covered);
+          card.style.visibility = covered >= 1 ? 'hidden' : '';
+        } else {
+          card.style.opacity = '';
+          card.style.visibility = '';
+        }
         if (reducedMotion.matches) {
           surface.style.transform = '';
           surface.style.opacity = '';
@@ -94,6 +107,15 @@ export default function usePageMotion() {
         observer.observe(section);
         observers.push(observer);
       });
+      // Esconde o botão flutuante do celular enquanto a seção de áreas (cards e vídeos) está na tela.
+      const practice = document.querySelector('.practice');
+      if (practice) {
+        const observer = new IntersectionObserver(([entry]) => {
+          document.body.classList.toggle('practice-in-view', entry.isIntersecting);
+        }, { rootMargin: '-20% 0px -20% 0px' });
+        observer.observe(practice);
+        observers.push(observer);
+      }
     }
     configureMotion();
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
@@ -107,7 +129,7 @@ export default function usePageMotion() {
       lenis?.destroy();
       smoothScrollRef.current = null;
       observers.forEach(observer => observer.disconnect());
-      document.body.classList.remove('js-motion', 'contact-in-view');
+      document.body.classList.remove('js-motion', 'contact-in-view', 'practice-in-view');
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
       document.removeEventListener('click', onAnchorClick);
